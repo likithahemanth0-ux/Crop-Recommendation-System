@@ -1,0 +1,390 @@
+import { Language, Season, SoilType, WaterLevel } from '../types';
+
+export const SOIL_LABELS: Record<SoilType, Record<Language, string>> = {
+  Red: { en: 'Red Soil', kn: 'ಕೆಂಪು ಮಣ್ಣು' },
+  Black: { en: 'Black Soil', kn: 'ಕಪ್ಪು ಮಣ್ಣು' },
+  Alluvial: { en: 'Alluvial Soil', kn: 'ಮೆಕ್ಕಲು ಮಣ್ಣು' },
+  Sandy: { en: 'Sandy Soil', kn: 'ಮರಳು ಮಿಶ್ರಿತ ಮಣ್ಣು' },
+  Clay: { en: 'Clay Soil', kn: 'ಜೇಡಿ ಮಣ್ಣು' },
+  Loamy: { en: 'Loamy Soil', kn: 'ಗೋಡು ಮಣ್ಣು' },
+};
+
+export const SEASON_LABELS: Record<Season, Record<Language, string>> = {
+  Kharif: { en: 'Kharif (Monsoon, Jun–Oct)', kn: 'ಖರೀಫ್ (ಮುಂಗಾರು, ಜೂನ್–ಅಕ್ಟೋ)' },
+  Rabi: { en: 'Rabi (Winter, Oct–Mar)', kn: 'ರಬಿ (ಹಿಂಗಾರು, ಅಕ್ಟೋ–ಮಾರ್ಚ್)' },
+  Zaid: { en: 'Zaid (Summer, Mar–Jun)', kn: 'ಜಾಯಿದ್ (ಬೇಸಿಗೆ, ಮಾರ್ಚ್–ಜೂನ್)' },
+};
+
+export const SEASON_SHORT: Record<Season, Record<Language, string>> = {
+  Kharif: { en: 'Kharif', kn: 'ಖರೀಫ್ / ಮುಂಗಾರು' },
+  Rabi: { en: 'Rabi', kn: 'ರಬಿ / ಹಿಂಗಾರು' },
+  Zaid: { en: 'Zaid', kn: 'ಜಾಯಿದ್ / ಬೇಸಿಗೆ' },
+};
+
+export const WATER_LABELS: Record<WaterLevel, Record<Language, string>> = {
+  Low: { en: 'Low', kn: 'ಕಡಿಮೆ' },
+  Medium: { en: 'Medium', kn: 'ಮಧ್ಯಮ' },
+  High: { en: 'High', kn: 'ಹೆಚ್ಚು' },
+};
+
+export const CATEGORY_LABELS: Record<string, Record<Language, string>> = {
+  cereal: { en: 'Cereal', kn: 'ಧಾನ್ಯ' },
+  millet: { en: 'Millet', kn: 'ಸಿರಿಧಾನ್ಯ' },
+  pulse: { en: 'Pulse', kn: 'ಬೇಳೆಕಾಳು' },
+  oilseed: { en: 'Oilseed', kn: 'ಎಣ್ಣೆಕಾಳು' },
+  cash: { en: 'Cash Crop', kn: 'ವಾಣಿಜ್ಯ ಬೆಳೆ' },
+  spice: { en: 'Spice', kn: 'ಸಾಂಬಾರ ಬೆಳೆ' },
+  vegetable: { en: 'Vegetable', kn: 'ತರಕಾರಿ' },
+};
+
+export const UI_TEXT = {
+  brandTitle: {
+    en: 'Smart Crop',
+    kn: 'ಸ್ಮಾರ್ಟ್ ಬೆಳೆ',
+  },
+  fullTitle: {
+    en: 'Smart Crop Recommendation System',
+    kn: 'ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ',
+  },
+  nav: {
+    home: { en: 'Home', kn: 'ಮುಖಪುಟ' },
+    dashboard: { en: 'Dashboard', kn: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' },
+    recommend: { en: 'Recommend', kn: 'ಬೆಳೆ ಶಿಫಾರಸು' },
+    crops: { en: 'Crop Database', kn: 'ಬೆಳೆ ಮಾಹಿತಿ ಕೋಶ' },
+    history: { en: 'History', kn: 'ಹಿಂದಿನ ವರದಿಗಳು' },
+    profile: { en: 'Profile', kn: 'ರೈತ ಪ್ರೊಫೈಲ್' },
+    firebaseGuide: { en: 'Setup Guide', kn: 'ಫೈರ್‌ಬೇಸ್ ಮಾರ್ಗದರ್ಶಿ' },
+    login: { en: 'Login', kn: 'ಲಾಗಿನ್' },
+    register: { en: 'Register', kn: 'ನೋಂದಣಿ' },
+    logout: { en: 'Logout', kn: 'ಲಾಗೌಟ್' },
+  },
+  home: {
+    eyebrow: {
+      en: 'Karnataka Agricultural Advisory',
+      kn: 'ಕರ್ನಾಟಕ ಕೃಷಿ ಸಲಹಾ ವ್ಯವಸ್ಥೆ',
+    },
+    heroTitle: {
+      en: 'Select the right crop for your soil, rainfall, and season',
+      kn: 'ನಿಮ್ಮ ಮಣ್ಣು, ಮಳೆ ಮತ್ತು ಋತುವಿಗೆ ಸೂಕ್ತವಾದ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ',
+    },
+    heroSubtitle: {
+      en: 'A transparent, rule-based crop suitability tool built for Karnataka farmers in English and Kannada. Compare field conditions against documented crop requirements and print clear advisory reports.',
+      kn: 'ಕರ್ನಾಟಕದ ರೈತರಿಗಾಗಿ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ರೂಪಿಸಲಾದ ಪಾರದರ್ಶಕ ಬೆಳೆ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ. ನಿಮ್ಮ ಜಮೀನಿನ ಮಣ್ಣು, ಪಿಎಚ್, ಉಷ್ಣಾಂಶ ಮತ್ತು ಮಳೆ ಪ್ರಮಾಣವನ್ನು ಬೆಳೆಗಳ ಅಗತ್ಯತೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ ಮುದ್ರಿಸಬಹುದಾದ ವರದಿ ಪಡೆಯಿರಿ.',
+    },
+    getStarted: {
+      en: 'Get Started',
+      kn: 'ಪ್ರಾರಂಭಿಸಿ',
+    },
+    exploreCrops: {
+      en: 'Explore 15 Crops',
+      kn: '15 ಬೆಳೆಗಳನ್ನು ನೋಡಿ',
+    },
+    statsLabel1: { en: 'Reference Crops', kn: 'ಬೆಳೆ ಮಾಹಿತಿಗಳು' },
+    statsValue1: { en: '15', kn: '15' },
+    statsLabel2: { en: 'Karnataka Districts', kn: 'ಕರ್ನಾಟಕ ಜಿಲ್ಲೆಗಳು' },
+    statsValue2: { en: '31', kn: '31' },
+    statsLabel3: { en: 'Scoring Parameters', kn: 'ಮೌಲ್ಯಮಾಪನ ಅಂಶಗಳು' },
+    statsValue3: { en: '6', kn: '6' },
+    statsLabel4: { en: 'Languages Supported', kn: 'ಭಾಷಾ ಸೌಲಭ್ಯ' },
+    statsValue4: { en: 'EN / ಕನ್ನಡ', kn: 'ಕನ್ನಡ / EN' },
+    howTitle: {
+      en: 'How the recommendation engine works',
+      kn: 'ಬೆಳೆ ಶಿಫಾರಸು ವಿಧಾನ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+    },
+    howSubtitle: {
+      en: 'No guesswork or random picks. Every recommendation shows exact point scores out of 100 based on six field parameters.',
+      kn: 'ಯಾವುದೇ ಊಹೆ ಅಥವಾ ಯಾದೃಚ್ಛಿಕ ಆಯ್ಕೆ ಇಲ್ಲ. ಆರು ಕೃಷಿ ಅಂಶಗಳ ಆಧಾರದ ಮೇಲೆ 100 ಕ್ಕೆ ಪಾರದರ್ಶಕ ಅಂಕಗಳನ್ನು ನೀಡಲಾಗುತ್ತದೆ.',
+    },
+    step1Title: { en: '01. Enter field conditions', kn: '01. ಜಮೀನಿನ ವಿವರ ದಾಖಲಿಸಿ' },
+    step1Desc: {
+      en: 'Provide soil type, soil pH, temperature, rainfall, season, irrigation status, and your Karnataka district.',
+      kn: 'ಮಣ್ಣಿನ ಪ್ರಕಾರ, ಪಿಎಚ್, ಉಷ್ಣಾಂಶ, ಮಳೆ ಪ್ರಮಾಣ, ಋತು, ನೀರಾವರಿ ಲಭ್ಯತೆ ಮತ್ತು ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.',
+    },
+    step2Title: { en: '02. Transparent weighted scoring', kn: '02. ಪಾರದರ್ಶಕ ಅಂಕಗಳ ಲೆಕ್ಕಾಚಾರ' },
+    step2Desc: {
+      en: 'Our documented rule set compares your inputs against optimal soil (25%), pH (20%), temperature (20%), rainfall (15%), season (15%), and water (5%).',
+      kn: 'ಮಣ್ಣು (25%), ಪಿಎಚ್ (20%), ಉಷ್ಣಾಂಶ (20%), ಮಳೆ (15%), ಋತು (15%) ಮತ್ತು ನೀರಿನ ಲಭ್ಯತೆ (5%) ಆಧಾರದ ಮೇಲೆ ಪ್ರತಿಯೊಂದು ಬೆಳೆಗೂ ಅಂಕಗಳನ್ನು ನೀಡಲಾಗುತ್ತದೆ.',
+    },
+    step3Title: { en: '03. Review, save, and print report', kn: '03. ವರದಿ ಉಳಿಸಿ ಮತ್ತು ಮುದ್ರಿಸಿ' },
+    step3Desc: {
+      en: 'Inspect why each crop fits, save results to your private farmer history, and print or save a PDF report for farm planning.',
+      kn: 'ಪ್ರತಿಯೊಂದು ಬೆಳೆ ಏಕೆ ಸೂಕ್ತವಾಗಿದೆ ಎಂಬ ವಿವರಣೆಯನ್ನು ನೋಡಿ, ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿಸಿ ಮತ್ತು ಪಿಡಿಎಫ್ ರೂಪದಲ್ಲಿ ಮುದ್ರಿಸಿಕೊಳ್ಳಿ.',
+    },
+    featuredCropsTitle: {
+      en: 'Key crops in our Karnataka database',
+      kn: 'ಮಾಹಿತಿ ಕೋಶದಲ್ಲಿರುವ ಪ್ರಮುಖ ಬೆಳೆಗಳು',
+    },
+    viewAllCrops: {
+      en: 'View full database',
+      kn: 'ಎಲ್ಲಾ ಬೆಳೆಗಳನ್ನು ನೋಡಿ',
+    },
+    disclaimerTitle: {
+      en: 'Important advisory notice',
+      kn: 'ಪ್ರಮುಖ ಕೃಷಿ ಸೂಚನೆ',
+    },
+    disclaimerBody: {
+      en: 'Crop requirements are compiled from standard agricultural references (such as ICAR and UAS Karnataka guidelines) for educational and planning support. Suitability scores do not guarantee crop yield or profit. Always verify soil nutrients with a certified soil testing laboratory or local Krishi Vigyan Kendra (KVK) before sowing.',
+      kn: 'ಈ ವ್ಯವಸ್ಥೆಯಲ್ಲಿನ ಬೆಳೆ ಮಾಹಿತಿಗಳು ಪ್ರಾಥಮಿಕ ಯೋಜನೆ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಉದ್ದೇಶಕ್ಕಾಗಿ ಮಾತ್ರ (ICAR ಮತ್ತು ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯಗಳ ಮಾರ್ಗಸೂಚಿಗಳ ಆಧಾರಿತ). ಈ ಅಂಕಗಳು ಇಳುವರಿ ಅಥವಾ ಲಾಭವನ್ನು ಖಾತರಿಪಡಿಸುವುದಿಲ್ಲ. ಬಿತ್ತನೆಗೂ ಮುನ್ನ ಹತ್ತಿರದ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ಮಣ್ಣು ಪರೀಕ್ಷಾ ಪ್ರಯೋಗಾಲಯದ ಸಲಹೆ ಪಡೆಯಿರಿ.',
+    },
+    localModeNotice: {
+      en: 'Local storage mode is active because cloud Firebase setup was skipped. Accounts and history are securely saved per farmer in this browser. View the Setup Guide to connect your own Firebase project.',
+      kn: 'ಫೈರ್‌ಬೇಸ್ ಸೆಟಪ್ ಬಿಟ್ಟುಬಿಟ್ಟಿರುವುದರಿಂದ ಸ್ಥಳೀಯ ಬ್ರೌಸರ್ ಸಂಗ್ರಹಣಾ (local storage) ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ. ಪ್ರತಿ ರೈತರ ಮಾಹಿತಿ ಮತ್ತು ವರದಿಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಪ್ರತ್ಯೇಕವಾಗಿ ಉಳಿಯುತ್ತವೆ. ನಿಮ್ಮ ಸ್ವಂತ ಫೈರ್‌ಬೇಸ್ ಪ್ರಾಜೆಕ್ಟ್ ಜೋಡಿಸಲು ಸೆಟಪ್ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ನೋಡಿ.',
+    },
+    footerCopy: {
+      en: 'Smart Crop Recommendation System · Built for Karnataka Farmers · Bilingual Reference Tool',
+      kn: 'ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ · ಕರ್ನಾಟಕದ ರೈತರಿಗಾಗಿ ದ್ವಿಭಾಷಾ ಕೃಷಿ ಸಲಹಾ ಸಾಧನ',
+    },
+  },
+  auth: {
+    loginTitle: { en: 'Farmer Login', kn: 'ರೈತ ಲಾಗಿನ್' },
+    loginSubtitle: {
+      en: 'Sign in to access your dashboard, crop recommendations, and saved history.',
+      kn: 'ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್, ಬೆಳೆ ಶಿಫಾರಸುಗಳು ಮತ್ತು ಹಿಂದಿನ ವರದಿಗಳನ್ನು ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ.',
+    },
+    registerTitle: { en: 'Farmer Registration', kn: 'ಹೊಸ ರೈತ ನೋಂದಣಿ' },
+    registerSubtitle: {
+      en: 'Create your farmer account to save field profiles and printable crop reports privately.',
+      kn: 'ನಿಮ್ಮ ಜಮೀನಿನ ವಿವರ ಮತ್ತು ಬೆಳೆ ವರದಿಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲು ಖಾತೆ ತೆರೆಯಿರಿ.',
+    },
+    fullName: { en: 'Full Name', kn: 'ಪೂರ್ಣ ಹೆಸರು' },
+    fullNamePlaceholder: { en: 'e.g., Basavaraj Gowda', kn: 'ಉದಾ: ಬಸವರಾಜ್ ಗೌಡ' },
+    email: { en: 'Email Address', kn: 'ಇಮೇಲ್ ವಿಳಾಸ' },
+    emailPlaceholder: { en: 'farmer@example.com', kn: 'farmer@example.com' },
+    password: { en: 'Password', kn: 'ಪಾಸ್‌ವರ್ಡ್' },
+    passwordPlaceholder: { en: 'Minimum 6 characters', kn: 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು' },
+    district: { en: 'District', kn: 'ಜಿಲ್ಲೆ' },
+    state: { en: 'State', kn: 'ರಾಜ್ಯ' },
+    preferredLanguage: { en: 'Preferred Language', kn: 'ಆಯ್ಕೆಯ ಭಾಷೆ' },
+    submitLogin: { en: 'Sign In', kn: 'ಲಾಗಿನ್ ಮಾಡಿ' },
+    submitRegister: { en: 'Create Farmer Account', kn: 'ಖಾತೆ ನೋಂದಣಿ ಮಾಡಿ' },
+    noAccount: { en: 'New here?', kn: 'ಹೊಸ ಬಳಕೆದಾರರೇ?' },
+    hasAccount: { en: 'Already registered?', kn: 'ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?' },
+    goRegister: { en: 'Register now', kn: 'ಈಗಲೇ ನೋಂದಣಿ ಮಾಡಿ' },
+    goLogin: { en: 'Login here', kn: 'ಇಲ್ಲಿ ಲಾಗಿನ್ ಮಾಡಿ' },
+    authLocalNote: {
+      en: 'Because Firebase setup was declined, accounts are stored locally in this browser using salted SHA-256 password hashing. Each farmer only accesses their own records.',
+      kn: 'ಫೈರ್‌ಬೇಸ್ ಸೆಟಪ್ ಲಭ್ಯವಿಲ್ಲದ ಕಾರಣ, ನಿಮ್ಮ ಖಾತೆಯು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ SHA-256 ರಕ್ಷಣೆಯೊಂದಿಗೆ ಉಳಿಯುತ್ತದೆ. ಪ್ರತಿ ರೈತರೂ ತಮ್ಮ ಸ್ವಂತ ವರದಿಗಳನ್ನು ಮಾತ್ರ ನೋಡಬಹುದು.',
+    },
+    errInvalidCreds: {
+      en: 'Invalid email or password. Please check and try again.',
+      kn: 'ತಪ್ಪಾದ ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    },
+    errEmailExists: {
+      en: 'An account with this email already exists. Please sign in.',
+      kn: 'ಈ ಇಮೇಲ್ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ. ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.',
+    },
+    errShortPassword: {
+      en: 'Password must be at least 6 characters long.',
+      kn: 'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.',
+    },
+    errNameRequired: {
+      en: 'Please enter your full name.',
+      kn: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.',
+    },
+    errEmailInvalid: {
+      en: 'Please enter a valid email address.',
+      kn: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.',
+    },
+  },
+  dashboard: {
+    welcome: { en: 'Welcome back', kn: 'ಸ್ವಾಗತ' },
+    subtitle: {
+      en: 'Manage your crop recommendations, browse Karnataka crop requirements, and view saved reports.',
+      kn: 'ನಿಮ್ಮ ಬೆಳೆ ಶಿಫಾರಸುಗಳು, ಬೆಳೆ ಮಾಹಿತಿ ಕೋಶ ಮತ್ತು ಹಿಂದಿನ ವರದಿಗಳನ್ನು ಇಲ್ಲಿಂದ ನಿರ್ವಹಿಸಿ.',
+    },
+    totalRecs: { en: 'Total Recommendations', kn: 'ಒಟ್ಟು ಶಿಫಾರಸುಗಳು' },
+    avgScore: { en: 'Avg. Top Suitability', kn: 'ಸರಾಸರಿ ಸೂಕ್ತತೆ ಅಂಕ' },
+    lastSeason: { en: 'Latest Season Checked', kn: 'ಕೊನೆಯ ಬಾರಿ ಪರಿಶೀಲಿಸಿದ ಋತು' },
+    savedDistrict: { en: 'Registered District', kn: 'ನೋಂದಾಯಿತ ಜಿಲ್ಲೆ' },
+    quickActions: { en: 'Quick Actions', kn: 'ತ್ವರಿತ ಆಯ್ಕೆಗಳು' },
+    newRecommendation: { en: 'New Crop Recommendation', kn: 'ಹೊಸ ಬೆಳೆ ಶಿಫಾರಸು' },
+    newRecDesc: {
+      en: 'Enter soil pH, rainfall, temperature, and season to rank suitable crops.',
+      kn: 'ಮಣ್ಣಿನ ಪಿಎಚ್, ಮಳೆ, ಉಷ್ಣಾಂಶ ಮತ್ತು ಋತು ದಾಖಲಿಸಿ ಬೆಳೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.',
+    },
+    openDatabase: { en: 'Browse Crop Database', kn: 'ಬೆಳೆ ಮಾಹಿತಿ ಕೋಶ' },
+    openDbDesc: {
+      en: 'Search all 15 Karnataka reference crops with soil, pH, and water guides.',
+      kn: '15 ಬೆಳೆಗಳ ಮಣ್ಣು, ಪಿಎಚ್, ಉಷ್ಣಾಂಶ ಮತ್ತು ನೀರಿನ ವಿವರಗಳನ್ನು ಹುಡುಕಿ.',
+    },
+    openHistory: { en: 'Recommendation History', kn: 'ಹಿಂದಿನ ವರದಿಗಳು' },
+    openHistoryDesc: {
+      en: 'Search past results by crop or date and print advisory reports.',
+      kn: 'ಹಿಂದಿನ ಶಿಫಾರಸುಗಳನ್ನು ದಿನಾಂಕ ಅಥವಾ ಬೆಳೆಯ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ ಮುದ್ರಿಸಿ.',
+    },
+    recentTitle: { en: 'Recently Recommended Crops', kn: 'ಇತ್ತೀಚೆಗೆ ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು' },
+    noRecsYet: {
+      en: 'No recommendations saved yet. Run your first field assessment to see ranked crops here.',
+      kn: 'ಇನ್ನೂ ಯಾವುದೇ ಶಿಫಾರಸು ಉಳಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಮೊದಲ ಜಮೀನು ಪರಿಶೀಲನೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ.',
+    },
+    runFirst: { en: 'Run First Recommendation', kn: 'ಮೊದಲ ಶಿಫಾರಸು ಪಡೆಯಿರಿ' },
+    viewReport: { en: 'View Report', kn: 'ವರದಿ ನೋಡಿ' },
+    editProfile: { en: 'Profile & Language', kn: 'ಪ್ರೊಫೈಲ್ ಮತ್ತು ಭಾಷೆ' },
+  },
+  recommender: {
+    title: { en: 'Crop Recommendation Engine', kn: 'ಬೆಳೆ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ' },
+    subtitle: {
+      en: 'Enter your current field and weather conditions. Every score is calculated deterministically against our 15-crop reference database.',
+      kn: 'ನಿಮ್ಮ ಜಮೀನಿನ ಮಣ್ಣು ಮತ್ತು ಹವಾಮಾನದ ವಿವರಗಳನ್ನು ನೀಡಿ. 15 ಬೆಳೆಗಳ ಅಗತ್ಯತೆಗಳ ಆಧಾರದ ಮೇಲೆ ಪಾರದರ್ಶಕ ಅಂಕಗಳನ್ನು ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ.',
+    },
+    formSectionField: { en: 'Soil & Location Details', kn: 'ಮಣ್ಣು ಮತ್ತು ಸ್ಥಳದ ವಿವರ' },
+    formSectionClimate: { en: 'Climate, Season & Water', kn: 'ಹವಾಮಾನ, ಋತು ಮತ್ತು ನೀರು' },
+    soilType: { en: 'Soil Type', kn: 'ಮಣ್ಣಿನ ಪ್ರಕಾರ' },
+    soilPh: { en: 'Soil pH (4.0 – 9.5)', kn: 'ಮಣ್ಣಿನ ಪಿಎಚ್ (4.0 – 9.5)' },
+    temperature: { en: 'Temperature (°C)', kn: 'ಉಷ್ಣಾಂಶ (°C)' },
+    rainfall: { en: 'Seasonal / Annual Rainfall (mm)', kn: 'ಮಳೆ ಪ್ರಮಾಣ (ಮಿಮೀ)' },
+    season: { en: 'Growing Season', kn: 'ಬೆಳೆಯ ಋತು' },
+    waterAvailability: { en: 'Water Availability', kn: 'ನೀರಿನ ಲಭ್ಯತೆ' },
+    state: { en: 'State', kn: 'ರಾಜ್ಯ' },
+    district: { en: 'District', kn: 'ಜಿಲ್ಲೆ' },
+    irrigation: { en: 'Irrigation Availability', kn: 'ನೀರಾವರಿ ಸೌಲಭ್ಯ' },
+    irrigated: { en: 'Irrigated (Canal / Borewell / Drip)', kn: 'ನೀರಾವರಿ ಇದೆ (ಕಾಲುವೆ / ಬೋರ್‌ವೆಲ್ / ಹನಿ)' },
+    rainfed: { en: 'Rainfed Only', kn: 'ಮಳೆಯಾಶ್ರಿತ ಮಾತ್ರ' },
+    analyzeBtn: { en: 'Calculate Suitable Crops', kn: 'ಸೂಕ್ತ ಬೆಳೆಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡಿ' },
+    resetBtn: { en: 'Reset Form', kn: 'ಫಾರ್ಮ್ ತೆರವುಗೊಳಿಸಿ' },
+    savedNotice: {
+      en: 'Saved to your recommendation history',
+      kn: 'ನಿಮ್ಮ ಹಿಂದಿನ ವರದಿಗಳಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ',
+    },
+    loginToSaveNotice: {
+      en: 'Sign in or register to save recommendations to your private farmer history.',
+      kn: 'ಈ ವರದಿಯನ್ನು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿಸಲು ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಅಥವಾ ನೋಂದಣಿ ಮಾಡಿ.',
+    },
+    resultsTitle: { en: 'Ranked Crop Recommendations', kn: 'ಶಿಫಾರಸು ಮಾಡಲಾದ ಬೆಳೆಗಳು' },
+    scoreLabel: { en: 'Suitability Score', kn: 'ಸೂಕ್ತತೆ ಅಂಕ' },
+    openPrintableReport: { en: 'Open Printable Report', kn: 'ಮುದ್ರಿಸಬಹುದಾದ ವರದಿ ತೆರೆಯಿರಿ' },
+    whyRecommended: { en: 'Why this crop matches', kn: 'ಈ ಬೆಳೆ ಏಕೆ ಸೂಕ್ತವಾಗಿದೆ' },
+    requirementsLabel: { en: 'Reference Requirements', kn: 'ಬೆಳೆಯ ಅಗತ್ಯತೆಗಳು' },
+    cautionLabel: { en: 'Things to watch', kn: 'ಗಮನಿಸಬೇಕಾದ ಅಂಶಗಳು' },
+    showAllToggle: { en: 'Show all 15 crops', kn: 'ಎಲ್ಲಾ 15 ಬೆಳೆಗಳನ್ನು ತೋರಿಸಿ' },
+    showTopToggle: { en: 'Show top 6 matches', kn: 'ಮೊದಲ 6 ಸೂಕ್ತ ಬೆಳೆಗಳನ್ನು ತೋರಿಸಿ' },
+    tierHigh: { en: 'Highly Suitable', kn: 'ಅತ್ಯಂತ ಸೂಕ್ತ' },
+    tierModerate: { en: 'Moderately Suitable', kn: 'ಮಧ್ಯಮವಾಗಿ ಸೂಕ್ತ' },
+    tierMarginal: { en: 'Marginal Fit', kn: 'ಕಡಿಮೆ ಸೂಕ್ತ' },
+    tierUnsuitable: { en: 'Unsuitable', kn: 'ಸೂಕ್ತವಲ್ಲ' },
+    factorSoil: { en: 'Soil', kn: 'ಮಣ್ಣು' },
+    factorPh: { en: 'pH', kn: 'ಪಿಎಚ್' },
+    factorTemp: { en: 'Temp', kn: 'ಉಷ್ಣಾಂಶ' },
+    factorRain: { en: 'Rainfall', kn: 'ಮಳೆ' },
+    factorSeason: { en: 'Season', kn: 'ಋತು' },
+    factorWater: { en: 'Water', kn: 'ನೀರು' },
+    validationErrorTitle: { en: 'Please check your input values', kn: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ' },
+    validationPh: { en: 'Soil pH must be between 3.5 and 10.0.', kn: 'ಮಣ್ಣಿನ ಪಿಎಚ್ 3.5 ಮತ್ತು 10.0 ನಡುವೆ ಇರಬೇಕು.' },
+    validationTemp: { en: 'Temperature must be between 0°C and 55°C.', kn: 'ಉಷ್ಣಾಂಶ 0°C ಮತ್ತು 55°C ನಡುವೆ ಇರಬೇಕು.' },
+    validationRain: { en: 'Rainfall must be between 0 and 5000 mm.', kn: 'ಮಳೆ ಪ್ರಮಾಣ 0 ಮತ್ತು 5000 ಮಿಮೀ ನಡುವೆ ಇರಬೇಕು.' },
+    warningsHeading: { en: 'Agronomic warnings & checks', kn: 'ಕೃಷಿ ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ಪರಿಶೀಲನೆಗಳು' },
+    weightsCaption: {
+      en: 'Weighted scoring formula: Soil Type 25 · Soil pH 20 · Temperature 20 · Rainfall 15 · Season 15 · Water Availability 5 (Total 100 pts)',
+      kn: 'ಅಂಕಗಳ ಸೂತ್ರ: ಮಣ್ಣು 25 · ಪಿಎಚ್ 20 · ಉಷ್ಣಾಂಶ 20 · ಮಳೆ 15 · ಋತು 15 · ನೀರು 5 (ಒಟ್ಟು 100 ಅಂಕಗಳು)',
+    },
+  },
+  crops: {
+    title: { en: 'Crop Reference Database', kn: 'ಬೆಳೆ ಮಾಹಿತಿ ಕೋಶ' },
+    subtitle: {
+      en: 'Detailed growing requirements for 15 major crops cultivated across Karnataka. Reference ranges are compiled for planning support; verify local varieties with UAS / KVK.',
+      kn: 'ಕರ್ನಾಟಕದಲ್ಲಿ ಬೆಳೆಯುವ 15 ಪ್ರಮುಖ ಬೆಳೆಗಳ ಸಮಗ್ರ ಅಗತ್ಯತೆಗಳು. ಸ್ಥಳೀಯ ತಳಿಗಳಿಗೆ ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+    },
+    searchPlaceholder: {
+      en: 'Search by English, Kannada, or scientific name...',
+      kn: 'ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ ಅಥವಾ ವೈಜ್ಞಾನಿಕ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ...',
+    },
+    filterSoil: { en: 'All Soils', kn: 'ಎಲ್ಲಾ ಮಣ್ಣು' },
+    filterSeason: { en: 'All Seasons', kn: 'ಎಲ್ಲಾ ಋತು' },
+    filterWater: { en: 'All Water Levels', kn: 'ಎಲ್ಲಾ ನೀರಿನ ಮಟ್ಟ' },
+    clearFilters: { en: 'Clear Filters', kn: 'ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ' },
+    showingCount: { en: 'Showing', kn: 'ತೋರಿಸಲಾಗುತ್ತಿದೆ' },
+    ofLabel: { en: 'of', kn: 'ರಲ್ಲಿ' },
+    cropsUnit: { en: 'crops', kn: 'ಬೆಳೆಗಳು' },
+    noMatches: {
+      en: 'No crops match your current search or filter selection.',
+      kn: 'ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಬೆಳೆಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+    },
+    detailClose: { en: 'Close', kn: 'ಮುಚ್ಚಿ' },
+    soilLabel: { en: 'Suitable Soil', kn: 'ಸೂಕ್ತ ಮಣ್ಣು' },
+    phLabel: { en: 'Soil pH Range', kn: 'ಮಣ್ಣಿನ ಪಿಎಚ್ ಶ್ರೇಣಿ' },
+    tempLabel: { en: 'Temperature', kn: 'ಉಷ್ಣಾಂಶ' },
+    rainLabel: { en: 'Rainfall', kn: 'ಮಳೆ ಪ್ರಮಾಣ' },
+    waterLabel: { en: 'Water Need', kn: 'ನೀರಿನ ಅವಶ್ಯಕತೆ' },
+    seasonLabel: { en: 'Growing Season', kn: 'ಬೆಳೆಯ ಋತು' },
+    durationLabel: { en: 'Typical Duration', kn: 'ಬೆಳೆ ಅವಧಿ' },
+    districtsLabel: { en: 'Key Karnataka Districts', kn: 'ಪ್ರಮುಖ ಕರ್ನಾಟಕ ಜಿಲ್ಲೆಗಳು' },
+    cultivationLabel: { en: 'Cultivation Overview', kn: 'ಬೇಸಾಯ ಮಾಹಿತಿ' },
+    soilTipLabel: { en: 'Soil Management Note', kn: 'ಮಣ್ಣು ನಿರ್ವಹಣೆ ಸಲಹೆ' },
+    waterTipLabel: { en: 'Water & Irrigation Note', kn: 'ನೀರಾವರಿ ಸಲಹೆ' },
+    referenceLabel: { en: 'Data Source Note', kn: 'ಮಾಹಿತಿ ಮೂಲದ ಸೂಚನೆ' },
+  },
+  history: {
+    title: { en: 'Recommendation History', kn: 'ಶಿಫಾರಸು ಇತಿಹಾಸ' },
+    subtitle: {
+      en: 'All completed recommendations are saved under your farmer profile and persist across sessions.',
+      kn: 'ನಿಮ್ಮ ಎಲ್ಲಾ ಹಿಂದಿನ ಬೆಳೆ ಶಿಫಾರಸುಗಳು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿದಿವೆ.',
+    },
+    searchPlaceholder: {
+      en: 'Search by crop name or date (e.g., Ragi, ರಾಗಿ, 2026-12)...',
+      kn: 'ಬೆಳೆಯ ಹೆಸರು ಅಥವಾ ದಿನಾಂಕದಿಂದ ಹುಡುಕಿ (ಉದಾ: Ragi, ರಾಗಿ)...',
+    },
+    emptyTitle: {
+      en: 'No recommendation records found',
+      kn: 'ಯಾವುದೇ ಹಿಂದಿನ ವರದಿಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+    },
+    emptySubtitle: {
+      en: 'Complete a crop recommendation to automatically store your report here.',
+      kn: 'ಹೊಸ ಬೆಳೆ ಶಿಫಾರಸು ಮಾಡಿದ ತಕ್ಷಣ ನಿಮ್ಮ ವರದಿ ಇಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.',
+    },
+    openResult: { en: 'View Report', kn: 'ವರದಿ ತೆರೆಯಿರಿ' },
+    deleteRecord: { en: 'Delete', kn: 'ಅಳಿಸಿ' },
+    confirmDelete: { en: 'Confirm Delete', kn: 'ಖಚಿತವಾಗಿ ಅಳಿಸಿ' },
+    cancelDelete: { en: 'Cancel', kn: 'ರದ್ದುಮಾಡಿ' },
+    topCropLabel: { en: 'Top Match', kn: 'ಅಗ್ರ ಶಿಫಾರಸು' },
+    dateLabel: { en: 'Date', kn: 'ದಿನಾಂಕ' },
+    conditionsLabel: { en: 'Conditions', kn: 'ಜಮೀನಿನ ಸ್ಥಿತಿ' },
+  },
+  report: {
+    printBtn: { en: 'Print / Save as PDF', kn: 'ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ' },
+    backBtn: { en: 'Back', kn: 'ಹಿಂದೆ' },
+    reportTitle: {
+      en: 'Crop Suitability Advisory Report',
+      kn: 'ಬೆಳೆ ಸೂಕ್ತತೆ ಸಲಹಾ ವರದಿ',
+    },
+    refId: { en: 'Report ID', kn: 'ವರದಿ ಸಂಖ್ಯೆ' },
+    generatedOn: { en: 'Date', kn: 'ದಿನಾಂಕ' },
+    farmerInfo: { en: 'Farmer Details', kn: 'ರೈತರ ವಿವರಗಳು' },
+    farmerName: { en: 'Farmer Name', kn: 'ರೈತರ ಹೆಸರು' },
+    location: { en: 'Location', kn: 'ಸ್ಥಳ' },
+    submittedConditions: { en: 'Submitted Soil & Climate Conditions', kn: 'ಸಲ್ಲಿಸಿದ ಮಣ್ಣು ಮತ್ತು ಹವಾಮಾನದ ವಿವರಗಳು' },
+    rankedCrops: { en: 'Recommended Crops & Suitability Breakdown', kn: 'ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು ಮತ್ತು ಅಂಕಗಳ ವಿವರ' },
+    rankCol: { en: 'Rank', kn: 'ಕ್ರಮಾಂಕ' },
+    cropCol: { en: 'Crop (EN / KN)', kn: 'ಬೆಳೆ (ಇಂಗ್ಲಿಷ್ / ಕನ್ನಡ)' },
+    scoreCol: { en: 'Score', kn: 'ಅಂಕ' },
+    explanationCol: { en: 'Explanation & Key Requirements', kn: 'ವಿವರಣೆ ಮತ್ತು ಅಗತ್ಯತೆಗಳು' },
+    printHint: {
+      en: 'Tip: Select "Save as PDF" as the destination in your browser print dialog to download this report.',
+      kn: 'ಸಲಹೆ: ಈ ವರದಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಪ್ರಿಂಟ್ ಡೈಲಾಗ್‌ನಲ್ಲಿ "Save as PDF" ಆಯ್ಕೆಮಾಡಿ.',
+    },
+    footerDisclaimer: {
+      en: 'Note: This rule-based advisory report is generated from documented crop requirement ranges for planning support. It does not guarantee yield or income. Confirm soil health with your local Krishi Vigyan Kendra (KVK) or Soil Health Lab.',
+      kn: 'ಸೂಚನೆ: ಈ ವರದಿಯು ಬೆಳೆಗಳ ಸಾಮಾನ್ಯ ಅಗತ್ಯತೆಗಳ ಆಧಾರದ ಮೇಲೆ ತಯಾರಿಸಲ್ಪಟ್ಟಿದೆ. ಇದು ಇಳುವರಿ ಅಥವಾ ಆದಾಯವನ್ನು ಖಾತರಿಪಡಿಸುವುದಿಲ್ಲ. ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ಮಣ್ಣು ಪರೀಕ್ಷಾ ಕೇಂದ್ರದಿಂದ ದೃಢೀಕರಿಸಿಕೊಳ್ಳಿ.',
+    },
+  },
+  profile: {
+    title: { en: 'Farmer Profile & Settings', kn: 'ರೈತ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್' },
+    subtitle: {
+      en: 'Update your display name, Karnataka district, and default language preference.',
+      kn: 'ನಿಮ್ಮ ಹೆಸರು, ಜಿಲ್ಲೆ ಮತ್ತು ಆದ್ಯತೆಯ ಭಾಷೆಯನ್ನು ಇಲ್ಲಿ ನವೀಕರಿಸಿ.',
+    },
+    saveBtn: { en: 'Save Changes', kn: 'ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ' },
+    savedSuccess: { en: 'Profile updated successfully.', kn: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ.' },
+    accountCreated: { en: 'Member Since', kn: 'ಖಾತೆ ತೆರೆದ ದಿನಾಂಕ' },
+    storageNote: {
+      en: 'Profile data is stored privately inside this browser because cloud Firebase setup was skipped.',
+      kn: 'ಫೈರ್‌ಬೇಸ್ ಸೆಟಪ್ ಬಿಟ್ಟುಬಿಟ್ಟಿರುವುದರಿಂದ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಪ್ರತ್ಯೇಕವಾಗಿ ಉಳಿಯುತ್ತದೆ.',
+    },
+  },
+  guide: {
+    title: { en: 'Firebase Setup & Security Guide', kn: 'ಫೈರ್‌ಬೇಸ್ ಸೆಟಪ್ ಮತ್ತು ಭದ್ರತಾ ಮಾರ್ಗದರ್ಶಿ' },
+    subtitle: {
+      en: 'This app is currently running in local browser storage mode. Follow these steps to connect your own Firebase Authentication and Cloud Firestore database when ready.',
+      kn: 'ಈ ಅಪ್ಲಿಕೇಶನ್ ಪ್ರಸ್ತುತ ಸ್ಥಳೀಯ ಬ್ರೌಸರ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ. ನೀವು ಸಿದ್ಧರಾದಾಗ ನಿಮ್ಮ ಸ್ವಂತ ಫೈರ್‌ಬೇಸ್ ಖಾತೆಯನ್ನು ಜೋಡಿಸಲು ಈ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ.',
+    },
+  },
+} as const;
